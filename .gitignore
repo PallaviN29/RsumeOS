@@ -1,0 +1,14 @@
+node_modules/
+*/node_modules/
+dist/
+*/dist/
+dev-dist/
+*/dev-dist/
+.vite/
+*.tsbuildinfo
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+.DS_Store
+Thumbs.db
+*.log
