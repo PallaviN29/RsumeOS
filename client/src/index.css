@@ -1,0 +1,35 @@
+@import 'react-grid-layout/css/styles.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1017;
+}
+::-webkit-scrollbar-thumb {
+  background: #242c40;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: rgba(99, 102, 241, 0.22) !important;
+  border: 2px dashed rgba(99, 102, 241, 0.75) !important;
+  border-radius: 12px;
+}
+
+.react-resizable-handle {
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+.react-grid-item:hover .react-resizable-handle {
+  opacity: 1;
+}
