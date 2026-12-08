@@ -277,6 +277,9 @@ async function handleWsMessage(msg: WSServerMessage, get: () => StoreState, set:
     const role = st.session?.userRole || 'owner';
     const userId = st.session?.userId || 'alice';
     const fresh = createSeedWorkingState(userId, role);
+    if (st.workingState.navigation.route === '/demo') {
+      fresh.navigation.route = '/demo';
+    }
     await idbClearOutbox();
     await idbSaveWorkingState(fresh);
     set({
@@ -775,8 +778,12 @@ export const useStore = create<StoreState>((set, get) => ({
 
   resetDemo: async () => {
     const st = get();
+    const currentRoute = st.workingState.navigation.route;
     await fetch('/api/demo/reset', { method: 'POST' });
     const fresh = createSeedWorkingState(st.session?.userId || 'alice', st.session?.userRole || 'owner');
+    if (currentRoute === '/demo') {
+      fresh.navigation.route = '/demo';
+    }
     await idbClearOutbox();
     await idbSaveWorkingState(fresh);
     set({
