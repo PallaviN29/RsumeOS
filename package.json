@@ -8,8 +8,11 @@
     "client"
   ],
   "scripts": {
+    "postinstall": "npm run build -w shared",
+    "predev": "npm run build -w shared",
     "dev": "concurrently -n server,client -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "start": "node server/dist/index.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "seed": "npm run seed -w server"

@@ -90,8 +90,18 @@ npm run dev
 ```bash
 npm test          # Runs Vitest suite (HLC, fractional indexing, replay determinism, merge/conflicts, permissions)
 npm run build     # Type-checks and builds shared, server, and client
+npm start         # Runs single-service Express server serving client/dist, /api, /ws, and /health
 npm run seed      # Resets SQLite database to clean demo seed
 ```
+
+### Single-Service Deployment (Docker / Render)
+- **Single Origin**: `server/dist/index.js` serves `client/dist`, `/api/*`, `/ws`, and `/health` on `PORT` (default `4000`).
+- **Environment Variables**:
+  - `PORT` — HTTP & WebSocket port
+  - `DB_PATH` (or `DATA_DIR`) — persistent SQLite database path (e.g. `/var/data/resumeos.db`)
+  - `AUTO_RESET_INTERVAL_MINUTES` — scheduled demo database reset interval in minutes (default `60`; set `0` to disable)
+- **Docker**: `docker build -t resumeos . && docker run -p 4000:4000 -v resumeos_data:/var/data resumeos`
+- **Render**: Blueprint included in `render.yaml` (`healthCheckPath: /health`, persistent disk at `/var/data`).
 
 ---
 

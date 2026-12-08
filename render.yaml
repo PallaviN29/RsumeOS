@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: resumeos
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: resumeos-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/resumeos.db
+      - key: AUTO_RESET_INTERVAL_MINUTES
+        value: "60"
